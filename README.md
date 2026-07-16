@@ -80,11 +80,8 @@ Use `-NoExport`, `-NoSnapshot`, or `-SummaryOnly` when appropriate. `-PassThru` 
 GetTierZeroPrincipals/
 |-- Get-TierZeroPrincipals.ps1       CLI entry point
 |-- src/GetTierZeroPrincipals.psm1   API, normalization, diff, and export functions
-|-- tests/                            Credential-free PowerShell test harness
-|-- examples/                         Offline demo data and scheduling examples
 |-- docs/API-FLOW.md                  Exact BloodHound calls and processing flow
 |-- docs/LOCAL-OUTPUT.md              JSON, CSV, and snapshot contract
-`-- docs/OPERATIONS.md                Suggested quarterly operating model
 ```
 
 ## Test
