@@ -84,14 +84,6 @@ GetTierZeroPrincipals/
 |-- docs/LOCAL-OUTPUT.md              JSON, CSV, and snapshot contract
 ```
 
-## Test
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-GetTierZeroPrincipals.ps1
-```
-
-No live tenant is required for the test suite.
-
 ## Interpretation notes
 
 - `Removed` means absent from the current membership under the same scope. It can reflect declassification, deletion, collection change, or selector evaluation; review the cause before acting.
