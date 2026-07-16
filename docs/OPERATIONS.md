@@ -2,8 +2,6 @@
 
 BloodHound provides the identity-risk source data. The recurrence, snapshot retention, review decisions, and any downstream transformation belong in the customer's automation and governance process.
 
-There is no public, authoritative dataset describing how every BloodHound customer runs Tier Zero governance. The sequence below is a recommended operating pattern, not a claim about any named customer.
-
 ## Quarterly sequence
 
 1. Confirm BloodHound collection and analysis completed for all in-scope environments.
@@ -23,18 +21,6 @@ There is no public, authoritative dataset describing how every BloodHound custom
 - Open exceptions, remediation status, and prior-quarter carryover
 - Customer-owned enrichment such as classification and accountability, if desired
 
-## Scheduling on Windows
-
-Use a dedicated service identity and Windows Task Scheduler, an enterprise scheduler, or a self-hosted automation runner that can reach BloodHound. A typical action is:
-
-```text
-Program: powershell.exe
-Arguments: -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\Tools\GetTierZeroPrincipals\Get-TierZeroPrincipals.ps1 -IncludePostureHistory -SummaryOnly
-Start in: C:\Tools\GetTierZeroPrincipals
-```
-
-Schedule after the relevant BloodHound collection and analysis window. The example scheduler script uses January, April, July, and October as a starting point; align it with the organization's reporting calendar.
-
 ## Controls
 
 - Use a dedicated BloodHound API token and signed requests.
@@ -44,16 +30,6 @@ Schedule after the relevant BloodHound collection and analysis window. The examp
 - Monitor HTTP 401, 403, 429, pagination failures, empty environments, and unexpected count drops.
 - Treat a changed tag ID or environment filter as a failed comparison unless the scope change is explicitly intended.
 - Do not automatically interpret removal as remediation; confirm collection and selector behavior.
-
-## Roles for the meeting
-
-| Role | Responsibility |
-|---|---|
-| Identity security / BloodHound lead | Explain Tier Zero membership and attack-path rationale |
-| Service or asset stakeholder | Validate identity and accept remediation actions |
-| Governance chair | Approve exceptions, due dates, and risk acceptance |
-| Automation lead | Preserve evidence, monitor runs, and maintain the scheduled job |
-| Downstream-system lead | Own any customer-specific transformation outside this repository |
 
 ## First-run and exception handling
 
