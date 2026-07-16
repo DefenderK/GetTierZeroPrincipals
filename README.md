@@ -12,20 +12,8 @@ BloodHound supplies the current membership and optional count history. The recur
 - Name, kind, environment-name, source, or property changes for retained objects
 - Optional Tier Zero count history for the reporting period
 
-This repository does not read from or write to a CMDB. Its local outputs use stable BloodHound identifiers so a customer can build its own product-specific transformation.
+Its local outputs use stable BloodHound identifiers so a customer can build its own product-specific transformation.
 
-## Quick demo
-
-No credentials or network access are required:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\Get-TierZeroPrincipals.ps1 -Demo
-```
-
-The demo compares four current objects with a four-object prior snapshot and shows one added, one removed, and one changed object. To print only the summary:
-
-```powershell
-.\Get-TierZeroPrincipals.ps1 -Demo -SummaryOnly
 ```
 
 Generated snapshots and reports are written under `snapshots\` and `reports\`; both directories are ignored by git.
